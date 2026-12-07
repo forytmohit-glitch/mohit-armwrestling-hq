@@ -43,6 +43,19 @@ jobs:
           test -s google-services.json
           mkdir -p android/app
           cp google-services.json android/app/google-services.json
+          cat >> android/build.gradle <<'GRADLE'
+
+          buildscript {
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+              dependencies {
+                  classpath 'com.google.gms:google-services:4.4.4'
+              }
+          }
+          GRADLE
+          printf "\\napply plugin: 'com.google.gms.google-services'\\n" >> android/app/build.gradle
 
       - name: Sync Android project
         run: npx cap sync android
