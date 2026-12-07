@@ -325,3 +325,6 @@ body.logged-in .topbar .top-actions{order:2;flex:0 0 auto}
 
 /* V22: Recovery is its own bottom-navigation page */
 .main-nav.insta-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+
+/* V23: exercise pain follow-up and warning */
+.exercise-pain-followup{margin-top:14px;border-color:#8b6b36;background:linear-gradient(145deg,#211d16,#171b20)}.exercise-pain-followup[hidden],#painDetails[hidden]{display:none!important}.pain-warning{padding:12px;border:1px solid #9b5c45;border-radius:12px;background:#321f1b;color:#ffd2c6}
