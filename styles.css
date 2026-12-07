@@ -321,3 +321,7 @@ body.logged-in .topbar .brand{order:1;margin-right:auto;min-width:0}
 body.logged-in .topbar .top-actions{order:2;flex:0 0 auto}
 .main-nav.insta-bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:380px){body.logged-in .topbar{gap:5px;padding-left:9px;padding-right:9px}body.logged-in .topbar .profile-shortcut{height:33px;padding:0 8px;font-size:10px;margin-right:2px}body.logged-in .topbar .brand{font-size:13px}body.logged-in .topbar .brand-logo{width:30px;height:30px}}
+
+
+/* V22: Recovery is its own bottom-navigation page */
+.main-nav.insta-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
