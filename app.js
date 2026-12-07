@@ -261,6 +261,8 @@ async function reportVideo(videoId){const reason=prompt("Why are you reporting t
 $("refreshBtn").addEventListener("click",loadAthletes);
 $("search").addEventListener("input",renderAthletes);
 $("logoutBtn").addEventListener("click",async()=>{await supabase.auth.signOut();await showAuth()});
+window.addEventListener("arms-hub-push-opened",()=>{if(currentUser){go("notifications");loadNotifications().catch(()=>{})}});
+window.addEventListener("arms-hub-push-received",()=>{if(currentUser)loadNotifications().catch(()=>{})});
 supabase.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT")showAuth()});
 const {data:{session},error:sessionError}=await supabase.auth.getSession();if(session?.user)showApp(session.user);else showAuth();if(sessionError)msg("authMessage",sessionError.message,true);
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
