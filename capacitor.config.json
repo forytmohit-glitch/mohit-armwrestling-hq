@@ -1,0 +1,12 @@
+{
+  "appId": "com.armshub.app",
+  "appName": "ARMS HUB",
+  "webDir": "www",
+  "server": {
+    "url": "https://forytmohit-glitch.github.io/mohit-armwrestling-hq/",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
