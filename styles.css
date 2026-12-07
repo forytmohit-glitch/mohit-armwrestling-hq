@@ -308,3 +308,7 @@ body.logged-in .topbar .brand{margin-right:auto}
 .profile-shortcut{width:auto;height:36px;flex:0 0 auto;padding:0 12px;gap:7px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
 .profile-shortcut span{font-size:17px;line-height:1}
 @media(max-width:420px){.profile-shortcut{height:34px;padding:0 9px;font-size:11px;gap:5px}}
+
+
+/* Smart recovery advisor */
+.recovery-advisor{margin-top:18px}.recovery-estimate{display:grid;gap:8px;padding:16px;margin:12px 0;border:1px solid var(--line,#35414d);border-radius:14px;background:var(--surface-2,#171e27)}.recovery-estimate strong{font-size:clamp(2rem,8vw,3rem);line-height:1.1}.recovery-estimate b{font-size:.95rem}.recovery-reasons{padding-left:20px;color:var(--muted,#aab4c0)}.recovery-reasons li{margin:6px 0}
