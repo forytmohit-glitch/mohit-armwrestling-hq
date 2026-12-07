@@ -30,9 +30,10 @@ jobs:
       - name: Prepare actual ARMS HUB website
         run: |
           mkdir -p www
-          cp index.html app.js styles.css arms-hub-logo.png icon-192.png icon-512.png manifest.webmanifest sw.js www/
+          cp index.html app.js push.js styles.css arms-hub-logo.png icon-192.png icon-512.png manifest.webmanifest sw.js www/
           test -s www/index.html
           test -s www/app.js
+          test -s www/push.js
           test -s www/styles.css
 
       - name: Generate Android project
