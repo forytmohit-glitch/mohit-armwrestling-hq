@@ -13,19 +13,30 @@
 </header>
 <main class="shell">
 <section id="authView" class="auth-layout">
-  <div class="hero"><p class="eyebrow">THE ARM WRESTLING COMMUNITY</p><h1>One hub.<br><em>Every athlete.</em></h1><p class="lead">Create your athlete profile, connect with armwrestlers and track your progress.</p><div class="hero-points"><span>Public athlete profiles</span><span>Challenges</span><span>Match records</span></div></div>
+  <div class="auth-brand">
+    <img src="./arms-hub-logo.png" alt="ARMS HUB" class="auth-logo">
+    <p class="eyebrow">ARM WRESTLING COMMUNITY</p>
+    <h1>ARMS <em>HUB</em></h1>
+    <p class="lead">Connect. Challenge. Compete.</p>
+  </div>
   <div class="panel auth-panel">
     <div class="tabs"><button class="tab active" data-tab="login">Log in</button><button class="tab" data-tab="signup">Create account</button></div>
     <form id="authForm"><label id="nameWrap" class="hidden">Athlete name<input id="name" autocomplete="name" maxlength="60" placeholder="Your display name"></label><label>Email<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label><button id="authSubmit" class="primary" type="submit">Log in</button><p id="authMessage" class="message" role="status"></p></form>
     <p class="fine">Use an email address you can access. Email confirmation may be required before your first login.</p>
   </div>
-  <section class="panel public-gallery"><p class="eyebrow">PUBLIC COMMUNITY MEDIA</p><h2>Match videos</h2><p class="fine">Public videos can be watched without creating an account.</p><div id="publicVideoList" class="video-grid"><p class="muted">Loading public videos…</p></div></section>
 </section>
 
 <section id="appView" class="hidden">
-  <div class="welcome-row"><div><p class="eyebrow">ATHLETE NETWORK</p><h1>Welcome to <em>ARMS HUB</em></h1><p class="muted">Build your profile. Find athletes. Grow the sport.</p></div><div class="founder">FOUNDED BY<br><b>MOHIT CHAUHAN</b></div></div>
-  <nav class="main-nav">
-    <button class="nav-btn active" data-view="home">Home</button><button class="nav-btn" data-view="community">Athletes</button><button class="nav-btn" data-view="challenges">Challenges</button><button class="nav-btn" data-view="matches">Matches</button><button class="nav-btn" data-view="training">Training</button><button class="nav-btn" data-view="recovery">Recovery</button><button class="nav-btn" data-view="videos">Videos</button><button class="nav-btn" data-view="news">News</button><button class="nav-btn" data-view="profile">Profile</button>
+  <div class="welcome-row"><div><p class="eyebrow">YOUR ATHLETE DASHBOARD</p><h1>ARMS <em>HUB</em></h1><p class="muted">Your ID, profile and armwrestling activity.</p></div><div class="founder">FOUNDED BY<br><b>MOHIT CHAUHAN</b></div></div>
+  <nav class="main-nav" aria-label="Main sections">
+    <button class="nav-btn active" data-view="home">Home</button>
+    <button class="nav-btn" data-view="profile">Profile</button>
+    <button class="nav-btn" data-view="training">Training</button>
+    <button class="nav-btn" data-view="challenges">Challenge</button>
+    <button class="nav-btn" data-view="matches">Recording</button>
+    <button class="nav-btn" data-view="recovery">Recovery</button>
+    <button class="nav-btn" data-view="videos">Videos</button>
+    <button class="nav-btn" data-view="community">Athletes</button>
   </nav>
 
   <section class="view active" id="view-home">
