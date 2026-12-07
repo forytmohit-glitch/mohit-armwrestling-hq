@@ -138,6 +138,7 @@ function renderRecoveryAdvice(){
   const level=worstPain?"Pain reported — use caution":hours>=72?"High recent load":hours>=48?"Moderate recent load":"Lower recent load";
   const warning=worstPain?'<p class="pain-warning"><b>Important:</b> Avoid repeating the painful exercise or hard loading of that area while pain is present. If pain is severe, worsening, or persists, tell a trusted adult and get assessed by a qualified health professional.</p>':"";
   target.innerHTML='<div class="recovery-estimate"><span class="tag">'+safe(level)+'</span><strong>'+hours+' hours</strong><b>Suggested minimum before another hard session for the same muscles</b></div><ul class="recovery-reasons">'+reasons.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul>'+warning+'<p><b>Sleep:</b> '+sleepText+'</p><p><b>Next step:</b> Keep the next session light or rest during this window. Reassess pain, grip strength and energy before hard pulling.</p>';
+ }
 function renderTrainingAnalytics(rows){
  trainingRows=rows||[];
  renderRecoveryAdvice();
