@@ -298,3 +298,8 @@ body:not(.logged-in) .shell{min-height:100dvh}
 .challenge-delete{color:#ffaaa3!important;border-color:#75433f!important;background:#321f20!important}
 #challengeList>.record> b{display:block;color:#ffffff!important;font-size:16px;margin-bottom:5px}
 #challengeList .record .muted{color:#b3bfca!important}
+
+/* V17: profile shortcut in the top-left; Records tab wording */
+.profile-shortcut{width:36px;height:36px;flex:0 0 36px;border-radius:50%;border:1px solid #3a4652;background:#1a232d;color:#f3f6fa;font-size:21px;line-height:1;display:flex;align-items:center;justify-content:center;margin-right:10px;cursor:pointer}
+body.logged-in .topbar .brand{margin-right:auto}
+@media(max-width:420px){.profile-shortcut{width:34px;height:34px;flex-basis:34px;margin-right:8px}}
