@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta name="description" content="ARMS HUB — Connect. Challenge. Compete.">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./styles.css?v=21">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./styles.css?v=22">
 <title>ARMS HUB</title>
 </head>
 <body>
@@ -25,7 +25,7 @@
 
 <section id="appView" class="hidden" aria-label="ARMS HUB athlete workspace">
   
-  <nav class="main-nav insta-bottom-nav" aria-label="Main sections"><button class="nav-btn active" data-view="training">Training</button><button class="nav-btn" data-view="challenges">Challenge</button><button class="nav-btn" data-view="matches">Records</button><button class="nav-btn" data-view="videos">Videos</button></nav>
+  <nav class="main-nav insta-bottom-nav" aria-label="Main sections"><button class="nav-btn active" data-view="training">Training</button><button class="nav-btn" data-view="challenges">Challenge</button><button class="nav-btn" data-view="matches">Records</button><button class="nav-btn" data-view="recovery">Recovery</button><button class="nav-btn" data-view="videos">Videos</button></nav>
 
   <section class="view active" id="view-home">
     <div class="stats-grid"><div class="stat panel"><small>ATHLETE ID</small><b id="homeAthleteId">—</b></div><div class="stat panel"><small>MY CHALLENGES</small><b id="homeChallenges">0</b></div><div class="stat panel"><small>MY MATCHES</small><b id="homeMatches">0</b></div><div class="stat panel"><small>TRAINING LOGS</small><b id="homeTraining">0</b></div></div>
@@ -60,10 +60,11 @@
       <section class="panel"><p class="eyebrow">YOUR HISTORY</p><h2>Training logs</h2><div id="trainingList" class="record-list"></div></section>
     </div>
     </div>
-      <section class="panel recovery-advisor"><p class="eyebrow">SMART RECOVERY</p><h2>Recovery Advisor</h2><div id="recoveryAdvice"><p class="muted">Add training and match records to calculate your recovery estimate.</p></div><p class="fine">Estimate only. Training load is calculated from your logged sets, reps/hold, weight and effort, then compared with your own recent sessions. Match intensity and individual recovery vary, so use your soreness, energy and sleep as well.</p></section>
+      
   </section>
 
   <section class="view" id="view-recovery">
+    <section class="panel recovery-advisor"><p class="eyebrow">SMART RECOVERY</p><h2>Recovery Advisor</h2><div id="recoveryAdvice"><p class="muted">Add training and match records to calculate your recovery estimate.</p></div><p class="fine">Estimate only. Training load is calculated from your logged sets, reps/hold, weight and effort, then compared with your own recent sessions. Match intensity and individual recovery vary, so use your soreness, energy and sleep as well.</p></section>
     <div class="dashboard-grid">
       <section class="panel"><p class="eyebrow">RECOVERY CHECK-IN</p><h2>Log how you feel</h2><form id="recoveryForm"><label>Date<input id="recoveryDate" type="date" required></label><label>Recovery status<select id="recoveryStatus"><option>Good</option><option>Moderate</option><option>Low</option></select></label><label>Soreness level<select id="recoverySoreness"><option>None</option><option>Mild</option><option>Moderate</option><option>High</option></select></label><label>Sleep (hours)<input id="recoverySleep" type="number" min="0" max="24" step="0.5"></label><label>Notes<textarea id="recoveryNotes" rows="3" maxlength="300"></textarea></label><button class="primary" type="submit">Save check-in</button><p id="recoveryMessage" class="message"></p></form><p class="fine">This is a personal training log, not a medical assessment or a guarantee that you are ready to compete. Stop and seek qualified help for significant pain, dizziness or other concerning symptoms.</p></section>
       <section class="panel"><p class="eyebrow">YOUR HISTORY</p><h2>Recovery logs</h2><div id="recoveryList" class="record-list"></div></section>
