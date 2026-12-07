@@ -44,14 +44,16 @@ async function handleRecordAction(type,id,edit){
   const weight=prompt("Weight (kg):",x.weight_kg??"");if(weight===null)return;
   const sets=prompt("Sets:",x.sets??"");if(sets===null)return;
   const reps=prompt("Reps / hold:",x.reps_hold||"");if(reps===null)return;
+  const effort=prompt("Effort (Easy / Moderate / Hard):",x.effort||"Moderate");if(effort===null)return;
   const notes=prompt("Notes:",x.notes||"");if(notes===null)return;
-  payload={exercise:exercise.trim(),weight_kg:weight===""?null:Number(weight),sets:sets===""?null:Number(sets),reps_hold:reps.trim()||null,notes:notes.trim()||null};
+  payload={exercise:exercise.trim(),weight_kg:weight===""?null:Number(weight),sets:sets===""?null:Number(sets),reps_hold:reps.trim()||null,effort:effort.trim()||null,notes:notes.trim()||null};
  }else if(type==="recovery"){
   const status=prompt("Status:",x.status||"");if(status===null)return;
   const soreness=prompt("Soreness:",x.soreness||"");if(soreness===null)return;
+  const checkinDate=prompt("Check-in date (YYYY-MM-DD):",x.checkin_date||"");if(checkinDate===null)return;
   const sleep=prompt("Sleep hours:",x.sleep_hours??"");if(sleep===null)return;
   const notes=prompt("Notes:",x.notes||"");if(notes===null)return;
-  payload={status:status.trim(),soreness:soreness.trim(),sleep_hours:sleep===""?null:Number(sleep),notes:notes.trim()||null};
+  payload={status:status.trim(),soreness:soreness.trim(),checkin_date:checkinDate.trim()||x.checkin_date,sleep_hours:sleep===""?null:Number(sleep),notes:notes.trim()||null};
  }else{
   const score=prompt("Score / rounds:",x.score||"");if(score===null)return;
   const notes=prompt("Notes:",x.notes||"");if(notes===null)return;
