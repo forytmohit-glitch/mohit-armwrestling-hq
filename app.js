@@ -135,7 +135,7 @@ function renderTrainingAnalytics(rows){
   if(!entries.length)pie.innerHTML='<div class="pie-empty">No training data</div>';
   else{
    const total=entries.reduce((s,x)=>s+x[1],0);let start=0;
-   const stops=entries.map(([name,count])=>{const from=start/total*100;start+=count;return name+' '+from.toFixed(1)+'% '+(start/total*100).toFixed(1)+'%'}).join(',');
+   const colors=["#d8ff3e","#66b8ff","#ffad66","#bd91ff","#ff7c9c","#68d6b1"];const stops=entries.map(([name,count],i)=>{const from=start/total*100;start+=count;return colors[i]+" "+from.toFixed(1)+"% "+(start/total*100).toFixed(1)+"%"}).join(",");
    pie.innerHTML='<div class="pie-donut" style="background:conic-gradient('+stops+')"><div class="pie-hole"><b>'+total+'</b><small>LOGS</small></div></div><div class="pie-legend">'+entries.map(([name,count],i)=>'<div><i class="pie-dot dot-'+i+'"></i><span>'+safe(name)+'</span><b>'+Math.round(count/total*100)+'%</b></div>').join('')+'</div>';
   }
  }
