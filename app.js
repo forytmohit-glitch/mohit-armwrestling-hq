@@ -10,8 +10,22 @@ if(!db.active||!db.athletes.some(a=>a.id===db.active))db.active=db.athletes[0].i
 ["armDate","gymDate","recDate","matchDate"].forEach(id=>$(id).value=today());
 function val(id){return $(id).value.trim();}
 function num(id){return Number($(id).value)||0;}
-function addProfile(){let name=prompt("Athlete name:");if(!name||!name.trim())return;let a={id:uid(),name:name.trim(),arm:[],gym:[],recovery:[],matches:[]};db.athletes.push(a);db.active=a.id;save();}
+function addProfile(){
+  $("newAthleteName").value="";
+  $("athleteModal").classList.remove("hidden");
+  setTimeout(()=>$("newAthleteName").focus(),50);
+}
+function createProfile(){
+  let name=val("newAthleteName");
+  if(!name)return alert("Athlete name enter karo.");
+  let a={id:uid(),name,arm:[],gym:[],recovery:[],matches:[]};
+  db.athletes.push(a);db.active=a.id;
+  $("athleteModal").classList.add("hidden");save();
+}
 $("addProfile").onclick=addProfile;
+$("confirmAthlete").onclick=createProfile;
+$("cancelAthlete").onclick=()=>$("athleteModal").classList.add("hidden");
+$("newAthleteName").addEventListener("keydown",e=>{if(e.key==="Enter")createProfile();});
 $("profileSelect").onchange=e=>{db.active=e.target.value;save();};
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("hidden",v.id!==b.dataset.tab));});
 function push(type,obj){athlete()[type].unshift({id:uid(),...obj});save();}
