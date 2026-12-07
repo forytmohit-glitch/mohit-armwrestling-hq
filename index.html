@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta name="description" content="ARMS HUB — Connect. Challenge. Compete.">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./styles.css?v=16">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./styles.css?v=17">
 <title>ARMS HUB</title>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="./"><img class="brand-logo" src="./arms-hub-logo.png" alt="ARMS HUB logo"><span>ARMS <b>HUB</b></span></a><div class="top-actions"><span id="connection" class="status">Ready</span><button id="logoutBtn" class="ghost hidden">Log out</button></div></header>
+<header class="topbar"><button id="profileShortcut" class="profile-shortcut" type="button" aria-label="Open my profile" title="My Profile">◉</button><a class="brand" href="./"><img class="brand-logo" src="./arms-hub-logo.png" alt="ARMS HUB logo"><span>ARMS <b>HUB</b></span></a><div class="top-actions"><span id="connection" class="status">Ready</span><button id="logoutBtn" class="ghost hidden">Log out</button></div></header>
 <main class="shell">
 <section id="authView" class="auth-layout">
   <div class="auth-brand">
@@ -25,7 +25,7 @@
 
 <section id="appView" class="hidden" aria-label="ARMS HUB athlete workspace">
   
-  <nav class="main-nav insta-bottom-nav" aria-label="Main sections"><button class="nav-btn active" data-view="training">Training</button><button class="nav-btn" data-view="challenges">Challenge</button><button class="nav-btn" data-view="matches">Recording</button><button class="nav-btn" data-view="recovery">Recovery</button><button class="nav-btn" data-view="videos">Videos</button><button class="nav-btn" data-view="profile">My Profile</button></nav>
+  <nav class="main-nav insta-bottom-nav" aria-label="Main sections"><button class="nav-btn active" data-view="training">Training</button><button class="nav-btn" data-view="challenges">Challenge</button><button class="nav-btn" data-view="matches">Records</button><button class="nav-btn" data-view="recovery">Recovery</button><button class="nav-btn" data-view="videos">Videos</button></nav>
 
   <section class="view active" id="view-home">
     <div class="stats-grid"><div class="stat panel"><small>ATHLETE ID</small><b id="homeAthleteId">—</b></div><div class="stat panel"><small>MY CHALLENGES</small><b id="homeChallenges">0</b></div><div class="stat panel"><small>MY MATCHES</small><b id="homeMatches">0</b></div><div class="stat panel"><small>TRAINING LOGS</small><b id="homeTraining">0</b></div></div>
@@ -85,5 +85,5 @@
 </section>
 <footer><span>ARMS HUB © 2026</span><span>Founder: Mohit Chauhan</span><span>Improve. Don't Prove.</span></footer>
 </main>
-<script type="module" src="./app.js?v=17"></script>
+<script type="module" src="./app.js?v=18"></script>
 </body></html>
