@@ -289,3 +289,12 @@ body:not(.logged-in) .fine{color:#8e9aa7}
 body.logged-in #authView{display:none!important}
 body:not(.logged-in) #appView{display:none!important}
 body:not(.logged-in) .shell{min-height:100dvh}
+
+/* V15 challenge card readability and delete action */
+.challenge-athletes{background:#17232e!important;border-color:#3a4856!important;color:#f4f6f8!important}
+.challenge-athletes>div{color:#f4f6f8!important}
+.challenge-athletes b{color:#ffffff!important;font-size:14px!important;font-weight:800!important}
+.challenge-athletes small{color:#b9c6d2!important}
+.challenge-delete{color:#ffaaa3!important;border-color:#75433f!important;background:#321f20!important}
+#challengeList>.record> b{display:block;color:#ffffff!important;font-size:16px;margin-bottom:5px}
+#challengeList .record .muted{color:#b3bfca!important}
