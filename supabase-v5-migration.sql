@@ -31,6 +31,11 @@ drop policy if exists "Challenger deletes pending challenge" on public.arm_chall
 create policy "Challenger deletes pending challenge" on public.arm_challenges
 for delete to authenticated using (auth.uid() = challenger_id and status = 'pending');
 
+-- Video uploader may edit only their own caption/metadata.
+drop policy if exists "Uploader updates own match videos" on public.match_videos;
+create policy "Uploader updates own match videos" on public.match_videos
+for update to authenticated using (auth.uid() = uploader_id) with check (auth.uid() = uploader_id);
+
 -- Ensure authenticated users can issue updates/deletes governed by RLS.
 grant update, delete on public.training_logs, public.recovery_logs, public.arm_challenges, public.arm_matches to authenticated;
 grant update on public.match_videos to authenticated;
