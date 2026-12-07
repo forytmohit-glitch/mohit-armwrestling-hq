@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172b42"><meta name="description" content="Mohit Chauhan's armwrestling and gym performance tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Mohit Armwrestling HQ</title>
+<style>
+:root{--navy:#172b42;--bg:#f3f6fa;--card:#fff;--ink:#172334;--muted:#64748b;--line:#dce3ec;--accent:#2563eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:22px 18px 18px}header h1{margin:4px 0;font-size:23px}header p{margin:0;color:#c7d5e5;font-size:12px;letter-spacing:.5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#ffffff16;border:1px solid #ffffff20;border-radius:12px;padding:10px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:#c7d5e5}
+nav{display:flex;overflow:auto;gap:7px;padding:10px;background:#e8edf4;position:sticky;top:0;z-index:3}nav button{white-space:nowrap;border:0;border-radius:20px;padding:9px 13px;background:#fff;color:#334155;font-weight:600}nav button.active{background:var(--navy);color:white}
+main{max-width:760px;margin:auto;padding:14px}.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px #172b4208}
+h2{font-size:19px;margin:2px 0 12px}h3{font-size:15px;margin:0 0 10px}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{background:#f4f7fb;border-radius:12px;padding:12px}.metric b{font-size:22px;display:block}.metric span{font-size:12px;color:var(--muted)}
+label{display:block;font-size:13px;font-weight:650;margin:11px 0 5px}input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:11px;font:inherit;background:white;color:var(--ink)}textarea{min-height:78px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:700;background:var(--navy);color:white;margin-top:12px;width:100%}.btn.secondary{background:#e8edf4;color:#172b42}.btn.danger{background:#9f2626}
+.entry{border-top:1px solid var(--line);padding:10px 0}.entry:first-child{border:0}.entry strong{display:block}.entry small{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(min-width:600px){main{padding:22px}.stats{max-width:540px}}
+</style>
+</head>
+<body>
+<header><p>PERSONAL PERFORMANCE TRACKER</p><h1>MOHIT ARM WRESTLING HQ</h1><p>IMPROVE NOT PROVE · ARM WRESTLING + GYM</p>
+<div class="stats"><div class="stat"><b id="totalLogs">0</b><span>ENTRIES</span></div><div class="stat"><b id="wins">0</b><span>WINS LOGGED</span></div><div class="stat"><b id="sessions">0</b><span>TRAINING LOGS</span></div></div></header>
+<nav id="nav">
+<button class="active" data-tab="home">Home</button><button data-tab="arm">Armwrestling</button><button data-tab="gym">Gym</button><button data-tab="matches">Matches</button><button data-tab="recovery">Recovery</button><button data-tab="analysis">Analysis</button><button data-tab="backup">Backup</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+<div class="card"><h2>Performance dashboard</h2><div class="grid">
+<div class="metric"><b id="armCount">0</b><span>Armwrestling logs</span></div><div class="metric"><b id="gymCount">0</b><span>Gym logs</span></div>
+<div class="metric"><b id="matchCount">0</b><span>Matches recorded</span></div><div class="metric"><b id="recoveryCount">0</b><span>Recovery records</span></div></div></div>
+<div class="card"><h3>Baseline profile</h3><p>Dominant arm: <b>Right</b></p><p>Style: <b>High toproll</b></p><p>Main focus: <b>Pronation + back pressure</b></p><p>Last reported bodyweight: <b>69 kg</b></p><p class="muted">Baseline figures are historical user-reported references, not verified test results. Update them as needed.</p></div>
+<div class="card"><h3>Recent activity</h3><div id="recent" class="muted">No entries yet. Add your first session.</div></div>
+</section>
+<section id="arm" class="panel"><div class="card"><h2>Armwrestling training</h2><form id="armForm">
+<label>Exercise / drill</label><select name="exercise"><option>Pronation</option><option>Cupping</option><option>Rising</option><option>Back Pressure</option><option>Side Pressure</option><option>Wrist Flexion</option><option>Toproll Training</option><option>Hook Training</option><option>Static Hold</option><option>Other</option></select>
+<div class="row"><div><label>Weight (kg)</label><input name="weight" type="number" min="0" step="0.5"></div><div><label>Sets</label><input name="sets" type="number" min="0"></div></div>
+<div class="row"><div><label>Reps / hold seconds</label><input name="reps" type="text"></div><div><label>Effort (optional)</label><select name="effort"><option>Not recorded</option><option>Easy</option><option>Moderate</option><option>Hard</option></select></div></div>
+<label>Technique notes / discomfort</label><textarea name="notes" placeholder="Grip, wrist control, setup, how the session felt..."></textarea><button class="btn">Save armwrestling session</button></form></div></section>
+<section id="gym" class="panel"><div class="card"><h2>Gym training</h2><form id="gymForm">
+<label>Exercise</label><select name="exercise"><option>Deadlift</option><option>Squat</option><option>Bench Press</option><option>Pull-ups</option><option>Barbell Row</option><option>Other</option></select>
+<div class="row"><div><label>Weight (kg)</label><input name="weight" type="number" min="0" step="0.5"></div><div><label>Reps</label><input name="reps" type="number" min="0"></div></div>
+<label>Sets</label><input name="sets" type="number" min="0"><label>Notes</label><textarea name="notes"></textarea><button class="btn">Save gym session</button></form></div></section>
+<section id="matches" class="panel"><div class="card"><h2>Matches & achievements</h2><form id="matchForm">
+<label>Opponent / event</label><input name="opponent" required placeholder="Opponent name or tournament">
+<div class="row"><div><label>Result</label><select name="result"><option>Win</option><option>Loss</option><option>Draw</option><option>Participation</option></select></div><div><label>Hand</label><select name="hand"><option>Right</option><option>Left</option><option>Both</option></select></div></div>
+<label>Score / achievement / lessons</label><textarea name="notes" placeholder="Score, opponent style, what worked, what to improve..."></textarea><button class="btn">Save match / achievement</button></form></div></section>
+<section id="recovery" class="panel"><div class="card"><h2>Recovery log</h2><form id="recoveryForm">
+<div class="row"><div><label>Overall recovery</label><select name="status"><option>Excellent</option><option>Good</option><option>Average</option><option>Poor</option></select></div><div><label>Soreness / pain</label><select name="pain"><option>None</option><option>Mild</option><option>Moderate</option><option>Severe</option></select></div></div>
+<div class="row"><div><label>Sleep (hours)</label><input name="sleep" type="number" min="0" max="24" step=".5"></div><div><label>Bodyweight (kg)</label><input name="bodyweight" type="number" min="0" step=".1"></div></div>
+<label>Details</label><textarea name="notes" placeholder="Where soreness is, fatigue, rest, symptoms..."></textarea><button class="btn">Save recovery</button></form><p class="muted">Do not use this log to diagnose injuries. Stop training and seek medical advice for severe or worsening pain, unusual weakness, or concerning symptoms.</p></div></section>
+<section id="analysis" class="panel"><div class="card"><h2>Technical analysis</h2><form id="analysisForm"><label>Weakness / problem noticed</label><textarea name="weakness"></textarea><label>Improvement observed</label><textarea name="improvement"></textarea><label>Next session focus</label><textarea name="next" ></textarea><button class="btn">Save analysis</button></form></div><div class="card"><h3>All records</h3><div id="allLogs" class="muted">No records yet.</div></div></section>
+<section id="backup" class="panel"><div class="card"><h2>Backup & restore</h2><p>Records are saved on this phone/browser. Export a backup file regularly, especially before changing phones or clearing browser data.</p><button class="btn" id="exportBtn">Download backup (.json)</button><label>Restore from backup file</label><input id="importFile" type="file" accept="application/json,.json"><button class="btn secondary" id="importBtn">Restore selected backup</button><p class="muted">Restore replaces the records currently in this app. Export your current data first if you want to keep it.</p></div><div class="card"><h3>Data controls</h3><button class="btn danger" id="clearBtn">Delete all records</button><p class="muted">This cannot be undone unless you have a backup.</p></div></section>
+</main><footer>Mohit Armwrestling HQ · Data stays on this device unless you export and share a backup.</footer>
+<script src="app.js"></script>
+</body></html>
