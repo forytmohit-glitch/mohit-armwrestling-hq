@@ -7,6 +7,14 @@ on:
     paths:
       - "package.json"
       - "capacitor.config.json"
+      - "index.html"
+      - "app.js"
+      - "styles.css"
+      - "arms-hub-logo.png"
+      - "icon-192.png"
+      - "icon-512.png"
+      - "manifest.webmanifest"
+      - "sw.js"
       - ".github/workflows/build-android-apk.yml"
 
 permissions:
@@ -33,10 +41,13 @@ jobs:
       - name: Install Capacitor
         run: npm install
 
-      - name: Prepare web directory
+      - name: Prepare actual ARMS HUB website
         run: |
           mkdir -p www
-          printf '<!doctype html><title>ARMS HUB</title>' > www/index.html
+          cp index.html app.js styles.css arms-hub-logo.png icon-192.png icon-512.png manifest.webmanifest sw.js www/
+          test -s www/index.html
+          test -s www/app.js
+          test -s www/styles.css
 
       - name: Generate Android project
         run: npx cap add android
