@@ -41,12 +41,13 @@ async function handleRecordAction(type,id,edit){
  let payload={};
  if(type==="training"){
   const exercise=prompt("Exercise:",x.exercise||"");if(exercise===null)return;
+  const sessionDate=prompt("Training date (YYYY-MM-DD):",x.session_date||"");if(sessionDate===null)return;
   const weight=prompt("Weight (kg):",x.weight_kg??"");if(weight===null)return;
   const sets=prompt("Sets:",x.sets??"");if(sets===null)return;
   const reps=prompt("Reps / hold:",x.reps_hold||"");if(reps===null)return;
   const effort=prompt("Effort (Easy / Moderate / Hard):",x.effort||"Moderate");if(effort===null)return;
   const notes=prompt("Notes:",x.notes||"");if(notes===null)return;
-  payload={exercise:exercise.trim(),weight_kg:weight===""?null:Number(weight),sets:sets===""?null:Number(sets),reps_hold:reps.trim()||null,effort:effort.trim()||null,notes:notes.trim()||null};
+  payload={exercise:exercise.trim(),session_date:sessionDate.trim()||x.session_date,weight_kg:weight===""?null:Number(weight),sets:sets===""?null:Number(sets),reps_hold:reps.trim()||null,effort:effort.trim()||null,notes:notes.trim()||null};
  }else if(type==="recovery"){
   const status=prompt("Status:",x.status||"");if(status===null)return;
   const soreness=prompt("Soreness:",x.soreness||"");if(soreness===null)return;
@@ -55,9 +56,14 @@ async function handleRecordAction(type,id,edit){
   const notes=prompt("Notes:",x.notes||"");if(notes===null)return;
   payload={status:status.trim(),soreness:soreness.trim(),checkin_date:checkinDate.trim()||x.checkin_date,sleep_hours:sleep===""?null:Number(sleep),notes:notes.trim()||null};
  }else{
+  const currentResult=x.winner_id===currentUser.id?"Win":x.winner_id?"Loss":"Draw";
+  const result=prompt("Result (Win / Loss / Draw):",currentResult);if(result===null)return;
+  const normalized=result.trim().toLowerCase();if(!["win","loss","draw"].includes(normalized)){alert("Enter Win, Loss, or Draw.");return}
+  const hand=prompt("Hand (Right / Left / Both):",x.hand||"Right");if(hand===null)return;
   const score=prompt("Score / rounds:",x.score||"");if(score===null)return;
   const notes=prompt("Notes:",x.notes||"");if(notes===null)return;
-  payload={score:score.trim()||null,notes:notes.trim()||null};
+  const opponentId=x.athlete_one===currentUser.id?x.athlete_two:x.athlete_one;
+  payload={winner_id:normalized==="win"?currentUser.id:normalized==="loss"?opponentId:null,hand:hand.trim()||x.hand,score:score.trim()||null,notes:notes.trim()||null};
  }
  const result=await supabase.from(table).update(payload).eq("id",id).eq(owner,currentUser.id);
  if(result.error)alert(result.error.message);else await reloadRecordType(type);
