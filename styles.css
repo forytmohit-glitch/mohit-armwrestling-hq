@@ -235,3 +235,16 @@ body:not(.logged-in) .fine{color:#8e9aa7}
 @media(min-width:641px){
  .main-nav.insta-bottom-nav{background:rgba(13,18,24,.97);border:1px solid #303b47;border-bottom:0}
 }
+
+
+/* V12 profile and performance tracker */
+.profile-performance{margin:20px 0 24px;padding:16px;background:#0d141b;border:1px solid #2a3541;border-radius:16px}
+.profile-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0 20px}
+.profile-stats .stat{padding:12px;background:#17212a;border:1px solid #303c48;border-radius:12px;min-width:0}
+.profile-stats .stat b{display:block;font-size:22px;margin-top:5px}
+.profile-stats .stat small,.training-overview small{font-size:9px;letter-spacing:1px;color:#9aa5b2;font-weight:800}
+.profile-subhead{margin-top:20px}
+.training-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 18px}
+.training-overview>div{padding:12px;background:#0d141b;border:1px solid #2a3541;border-radius:12px;min-width:0}
+.training-overview b{display:block;color:#f4f6f8;font-size:17px;margin-top:5px;overflow-wrap:anywhere}
+@media(max-width:420px){.profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.training-overview{grid-template-columns:1fr 1fr}.training-overview>div:last-child{grid-column:1/-1}}
