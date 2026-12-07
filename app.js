@@ -75,7 +75,7 @@ $("recoveryForm").addEventListener("submit",async e=>{e.preventDefault();msg("re
 async function loadRecovery(){const {data,error}=await supabase.from("recovery_logs").select("*").eq("user_id",currentUser.id).order("checkin_date",{ascending:false}).limit(100);if(error){$("recoveryList").textContent=error.message;return}const rows=data||[];$("recoveryList").innerHTML=rows.length?"":'<p class="muted">No recovery logs yet.</p>';for(const x of rows){const r=document.createElement("article");r.className="record";r.dataset.rowId=x.id;r.dataset.rowType="recovery";r.innerHTML=`<b>${dateLabel(x.checkin_date)} · ${safe(x.status)}</b><p class="muted">Soreness: ${safe(x.soreness)} · Sleep: ${safe(x.sleep_hours??"—")}h</p>${x.notes?`<p>${safe(x.notes)}</p>`:""}`;$("recoveryList").append(r)}}
 $("videoForm").addEventListener("submit",async e=>{e.preventDefault();msg("videoMessage","Uploading…");const b=e.submitter;b.disabled=true;try{const file=$("videoFile").files[0];if(!file)throw Error("Choose a video.");if(file.size>100*1024*1024)throw Error("Video must be 100 MB or smaller.");if(!$("videoPublic").checked)throw Error("Confirm that the video will be public.");const ext=(file.name.split(".").pop()||"mp4").toLowerCase().replace(/[^a-z0-9]/g,"");const path=`${currentUser.id}/${Date.now()}.${ext}`;const {error:upErr}=await supabase.storage.from("match-videos").upload(path,file,{upsert:false,contentType:file.type});if(upErr)throw upErr;const url=supabase.storage.from("match-videos").getPublicUrl(path).data.publicUrl;const {error}=await supabase.from("match_videos").insert({uploader_id:currentUser.id,storage_path:path,video_url:url,caption:$("videoCaption").value.trim()||null,visibility:"public"});if(error)throw error;e.target.reset();msg("videoMessage","Video uploaded publicly.");await loadVideos()}catch(e){msg("videoMessage",e.message,true)}finally{b.disabled=false}});
 async function loadVideos(){
-const {data,error}=await supabase.from("match_videos").select("id,uploader_id,video_url,caption,created_at").eq("visibility","public").order("created_at",{ascending:false}).limit(50);
+const {data,error}=await supabase.from("match_videos").select("id,uploader_id,storage_path,video_url,caption,created_at").eq("visibility","public").order("created_at",{ascending:false}).limit(50);
 const targets=["videoList","publicVideoList"].map(id=>$(id)).filter(Boolean);
 if(error){targets.forEach(el=>el.textContent=error.message);return}
 const rows=data||[],ids=[...new Set(rows.map(x=>x.uploader_id))];
@@ -90,11 +90,12 @@ const video=document.createElement("video");video.controls=true;video.preload="m
 const caption=document.createElement("b");caption.textContent=v.caption||"Match video";
 const by=document.createElement("small");by.textContent=`Uploaded by ${names[v.uploader_id]||"ARMS HUB athlete"} · ${dateLabel(v.created_at?.slice(0,10))}`;
 card.append(video,caption,by);
-if(currentUser){const report=document.createElement("button");report.className="mini-btn";report.textContent="Report video";report.addEventListener("click",()=>reportVideo(v.id));card.append(report)}
+if(currentUser){const action=document.createElement("button");action.className="mini-btn";if(v.uploader_id===currentUser.id){action.textContent="Delete my video";action.addEventListener("click",()=>deleteOwnVideo(v))}else{action.textContent="Report video";action.addEventListener("click",()=>reportVideo(v.id))}card.append(action)}
 target.append(card);
 }
 }
 }
+async function deleteOwnVideo(v){if(!confirm("Permanently delete your uploaded video?"))return;const {error:storageError}=await supabase.storage.from("match-videos").remove([v.storage_path]);if(storageError){alert("Storage deletion failed: "+storageError.message);return}const {error}=await supabase.from("match_videos").delete().eq("id",v.id).eq("uploader_id",currentUser.id);if(error){alert("Video file removed, but gallery record cleanup failed: "+error.message);return}await loadVideos()}
 async function reportVideo(videoId){const reason=prompt("Why are you reporting this video?");if(!reason?.trim())return;const {error}=await supabase.from("content_reports").insert({reporter_id:currentUser.id,video_id:videoId,reason:reason.trim()});alert(error?error.message:"Report submitted. Thank you.");}
 $("refreshBtn").addEventListener("click",loadAthletes);
 $("search").addEventListener("input",renderAthletes);
