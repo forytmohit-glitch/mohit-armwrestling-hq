@@ -1,119 +1,65 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-const SUPABASE_URL = "https://vtxxyzcwiifhtfikcgdl.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EePT4VSMVKpGzDPtnwZ0Gg_Dxj3LFFO";
-const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
-const $ = (id) => document.getElementById(id);
-let mode = "login";
-let cachedAthletes = [];
-
-function showMessage(id, message, isError = false) {
-  const el = $(id); el.textContent = message; el.style.color = isError ? "#ff9b9b" : "var(--accent2)";
+const SUPABASE_URL="https://vtxxyzcwiifhtfikcgdl.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_EePT4VSMVKpGzDPtnwZ0Gg_Dxj3LFFO";
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+let mode="login",currentUser=null,profile=null,athletes=[],challengeRows=[],matchRows=[];
+const today=()=>new Date().toISOString().slice(0,10);
+function msg(id,text,error=false){const el=$(id);if(el){el.textContent=text;el.classList.toggle("error",error)}}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function dateLabel(v){if(!v)return "";return new Date(v+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+function setMode(next){mode=next;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===next));$("nameWrap").classList.toggle("hidden",next!=="signup");$("authSubmit").textContent=next==="signup"?"Create account":"Log in";$("password").autocomplete=next==="signup"?"new-password":"current-password";msg("authMessage","")}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>setMode(t.dataset.tab)));
+function go(view){document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));if(view==="videos")loadVideos();if(view==="community")loadAthletes();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view)));
+document.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.jump)));
+async function loadProfile(){const {data,error}=await supabase.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();if(error)throw error;if(!data)throw new Error("Athlete profile is still being created. Refresh in a moment.");profile=data;$("profileName").value=data.display_name||"";$("weight").value=data.weight_category||"";$("hand").value=data.dominant_hand||"";$("bio").value=data.bio||"";$("profileAthleteId").textContent=data.athlete_id||"AH-";$("homeAthleteId").textContent=data.athlete_id||"AH-";$("homeName").textContent=data.display_name||"Athlete";$("homeMeta").textContent=[data.weight_category,data.dominant_hand].filter(Boolean).join(" · ")||"Complete your profile";$("homeBio").textContent=data.bio||"";const avatar=data.avatar_url||"./icon-192.png";$("profileAvatar").src=avatar;$("homeAvatar").src=avatar}
+async function loadAthletes(){const {data,error}=await supabase.from("profiles").select("id,athlete_id,display_name,weight_category,dominant_hand,bio,avatar_url").order("created_at",{ascending:false}).limit(200);if(error){$("athleteList").textContent=error.message;return}athletes=data||[];renderAthletes();fillOpponentLists()}
+function renderAthletes(){const q=($("search")?.value||"").trim().toLowerCase();const list=athletes.filter(a=>(a.display_name||"").toLowerCase().includes(q));$("athleteList").innerHTML="";if(!list.length){$("athleteList").innerHTML='<p class="muted">No athletes found.</p>';return}for(const a of list){const item=document.createElement("article");item.className="athlete";const avatar=document.createElement("img");avatar.className="avatar";avatar.src=a.avatar_url||"./icon-192.png";avatar.alt="";const info=document.createElement("div");info.className="athlete-info";const name=document.createElement("b");name.textContent=a.display_name||"Athlete";const meta=document.createElement("small");meta.textContent=[a.athlete_id,a.weight_category,a.dominant_hand].filter(Boolean).join(" · ");info.append(name,meta);const actions=document.createElement("div");actions.className="athlete-actions";const badge=document.createElement("span");badge.className="id-chip";badge.textContent="ATHLETE";actions.append(badge);if(a.id!==currentUser.id){const challenge=document.createElement("button");challenge.className="mini-btn";challenge.textContent="Challenge";challenge.addEventListener("click",()=>{$("challengeOpponent").value=a.id;go("challenges")});actions.append(challenge)}item.append(avatar,info,actions);$("athleteList").append(item)}}
+function fillOpponentLists(){for(const id of ["challengeOpponent","matchOpponent"]){const sel=$(id),old=sel.value;sel.innerHTML='<option value="">Choose athlete</option>';athletes.filter(a=>a.id!==currentUser.id).forEach(a=>{const o=document.createElement("option");o.value=a.id;o.textContent=`${a.display_name||"Athlete"} · ${a.athlete_id||""}`;sel.append(o)});if([...sel.options].some(o=>o.value===old))sel.value=old}}
+async function showApp(user){currentUser=user;$("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");$("connection").textContent="Connected";await loadProfile();await loadAthletes();await Promise.all([loadChallenges(),loadMatches(),loadTraining(),loadRecovery()]);}
+async function showAuth(){$("appView").classList.add("hidden");$("authView").classList.remove("hidden");$("logoutBtn").classList.add("hidden");$("connection").textContent="Ready";currentUser=null}
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("authSubmit");b.disabled=true;msg("authMessage","Please wait…");try{const email=$("email").value.trim(),password=$("password").value;if(mode==="signup"){const display_name=$("name").value.trim();if(!display_name)throw Error("Enter your athlete name.");const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name},emailRedirectTo:location.origin+location.pathname}});if(error)throw error;if(data.session)await showApp(data.user);else msg("authMessage","Account created. Confirm your email, then log in.")}else{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;await showApp(data.user)}}catch(e){msg("authMessage",e.message||"Something went wrong.",true)}finally{b.disabled=false}});
+$("profileForm").addEventListener("submit",async e=>{e.preventDefault();msg("profileMessage","Saving…");try{let avatar_url=profile?.avatar_url||null;const file=$("avatarFile").files[0];if(file){if(file.size>5*1024*1024)throw Error("Profile photo must be 5 MB or smaller.");const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");const path=`${currentUser.id}/${Date.now()}.${ext}`;const {error:upErr}=await supabase.storage.from("athlete-photos").upload(path,file,{upsert:true,contentType:file.type});if(upErr)throw upErr;avatar_url=supabase.storage.from("athlete-photos").getPublicUrl(path).data.publicUrl}const payload={display_name:$("profileName").value.trim(),weight_category:$("weight").value.trim()||null,dominant_hand:$("hand").value||null,bio:$("bio").value.trim()||null,avatar_url};const {error}=await supabase.from("profiles").update(payload).eq("id",currentUser.id);if(error)throw error;$("avatarFile").value="";await loadProfile();await loadAthletes();msg("profileMessage","Profile saved.")}catch(e){msg("profileMessage",e.message,true)}});
+$("logoutBtn").addEventListener("click",async()=>{await supabase.auth.signOut();await showAuth()});
+$("refreshBtn").addEventListener("click",loadAthletes);$("search").addEventListener("input",renderAthletes);
+$("challengeForm").addEventListener("submit",async e=>{e.preventDefault();msg("challengeMessageStatus","Sending…");try{const opponent=$("challengeOpponent").value;if(!opponent)throw Error("Choose an opponent.");const {error}=await supabase.from("arm_challenges").insert({challenger_id:currentUser.id,challenged_id:opponent,hand:$("challengeHand").value,weight_category:$("challengeWeight").value.trim()||null,message:$("challengeMessage").value.trim()||null});if(error)throw error;e.target.reset();msg("challengeMessageStatus","Challenge sent.");await loadChallenges()}catch(e){msg("challengeMessageStatus",e.message,true)}});
+async function loadChallenges(){const {data,error}=await supabase.from("arm_challenges").select("*").or(`challenger_id.eq.${currentUser.id},challenged_id.eq.${currentUser.id}`).order("created_at",{ascending:false}).limit(100);if(error){$("challengeList").textContent=error.message;return}challengeRows=data||[];$("homeChallenges").textContent=challengeRows.length;const ids=[...new Set(challengeRows.flatMap(x=>[x.challenger_id,x.challenged_id]))];const names=Object.fromEntries(athletes.filter(a=>ids.includes(a.id)).map(a=>[a.id,a.display_name]));$("challengeList").innerHTML=challengeRows.length?"":'<p class="muted">No challenges yet.</p>';for(const c of challengeRows){const incoming=c.challenged_id===currentUser.id;const other=incoming?c.challenger_id:c.challenged_id;const row=document.createElement("article");row.className="record";row.innerHTML=`<b>${safe(names[other]||"Athlete")}</b><p class="muted">${incoming?"Challenged you":"You challenged them"} · ${safe(c.hand||"") } · ${safe(c.weight_category||"")}</p><span class="tag">${safe(c.status||"pending")}</span>${c.message?`<p>${safe(c.message)}</p>`:""}`;if(incoming&&c.status==="pending"){const actions=document.createElement("div");actions.className="actions";for(const status of ["accepted","rejected"]){const b=document.createElement("button");b.className="mini-btn";b.textContent=status==="accepted"?"Accept":"Reject";b.addEventListener("click",()=>updateChallenge(c.id,status));actions.append(b)}row.append(actions)}$("challengeList").append(row)}}
+async function updateChallenge(id,status){const {error}=await supabase.from("arm_challenges").update({status}).eq("id",id).eq("challenged_id",currentUser.id);if(error)alert(error.message);else loadChallenges()}
+$("matchForm").addEventListener("submit",async e=>{e.preventDefault();msg("matchMessage","Saving…");try{const opponent=$("matchOpponent").value;if(!opponent)throw Error("Choose an opponent.");const result=$("matchResult").value;const payload={athlete_one:currentUser.id,athlete_two:opponent,winner_id:result==="Win"?currentUser.id:result==="Loss"?opponent:null,hand:$("matchHand").value,score:$("matchScore").value.trim()||null,notes:$("matchNotes").value.trim()||null,recorded_by:currentUser.id};const {error}=await supabase.from("arm_matches").insert(payload);if(error)throw error;e.target.reset();msg("matchMessage","Match saved.");await loadMatches()}catch(e){msg("matchMessage",e.message,true)}});
+async function loadMatches(){const {data,error}=await supabase.from("arm_matches").select("*").or(`athlete_one.eq.${currentUser.id},athlete_two.eq.${currentUser.id}`).order("created_at",{ascending:false}).limit(100);if(error){$("matchList").textContent=error.message;return}matchRows=data||[];$("homeMatches").textContent=matchRows.length;$("matchList").innerHTML=matchRows.length?"":'<p class="muted">No matches recorded yet.</p>';for(const m of matchRows){const opponentId=m.athlete_one===currentUser.id?m.athlete_two:m.athlete_one;const opponent=athletes.find(a=>a.id===opponentId);const outcome=m.winner_id===currentUser.id?"Win":m.winner_id===opponentId?"Loss":"Draw";const row=document.createElement("article");row.className="record";row.innerHTML=`<b>${safe(opponent?.display_name||"Athlete")}</b><p class="muted">${safe(outcome)} · ${safe(m.hand||"")} · ${safe(m.score||"")} · ${dateLabel(m.created_at?.slice(0,10))}</p>${m.notes?`<p>${safe(m.notes)}</p>`:""}`;$("matchList").append(row)}}
+$("trainingDate").value=today();$("recoveryDate").value=today();
+$("trainingForm").addEventListener("submit",async e=>{e.preventDefault();msg("trainingMessage","Saving…");try{const payload={user_id:currentUser.id,session_date:$("trainingDate").value,exercise:$("trainingExercise").value.trim(),weight_kg:$("trainingWeight").value?Number($("trainingWeight").value):null,sets:$("trainingSets").value?Number($("trainingSets").value):null,reps_hold:$("trainingReps").value.trim()||null,effort:$("trainingEffort").value,notes:$("trainingNotes").value.trim()||null};const {error}=await supabase.from("training_logs").insert(payload);if(error)throw error;e.target.reset();$("trainingDate").value=today();msg("trainingMessage","Session saved.");await loadTraining()}catch(e){msg("trainingMessage",e.message,true)}});
+async function loadTraining(){const {data,error}=await supabase.from("training_logs").select("*").eq("user_id",currentUser.id).order("session_date",{ascending:false}).limit(100);if(error){$("trainingList").textContent=error.message;return}const rows=data||[];$("homeTraining").textContent=rows.length;$("trainingList").innerHTML=rows.length?"":'<p class="muted">No training logs yet.</p>';for(const x of rows){const r=document.createElement("article");r.className="record";r.innerHTML=`<b>${safe(x.exercise)}</b><p class="muted">${dateLabel(x.session_date)} · ${safe(x.weight_kg??"—")} kg · ${safe(x.sets??"—")} sets · ${safe(x.reps_hold||"")} · ${safe(x.effort||"")}</p>${x.notes?`<p>${safe(x.notes)}</p>`:""}`;$("trainingList").append(r)}}
+$("recoveryForm").addEventListener("submit",async e=>{e.preventDefault();msg("recoveryMessage","Saving…");try{const payload={user_id:currentUser.id,checkin_date:$("recoveryDate").value,status:$("recoveryStatus").value,soreness:$("recoverySoreness").value,sleep_hours:$("recoverySleep").value?Number($("recoverySleep").value):null,notes:$("recoveryNotes").value.trim()||null};const {error}=await supabase.from("recovery_logs").insert(payload);if(error)throw error;e.target.reset();$("recoveryDate").value=today();msg("recoveryMessage","Recovery check-in saved.");await loadRecovery()}catch(e){msg("recoveryMessage",e.message,true)}});
+async function loadRecovery(){const {data,error}=await supabase.from("recovery_logs").select("*").eq("user_id",currentUser.id).order("checkin_date",{ascending:false}).limit(100);if(error){$("recoveryList").textContent=error.message;return}const rows=data||[];$("recoveryList").innerHTML=rows.length?"":'<p class="muted">No recovery logs yet.</p>';for(const x of rows){const r=document.createElement("article");r.className="record";r.innerHTML=`<b>${dateLabel(x.checkin_date)} · ${safe(x.status)}</b><p class="muted">Soreness: ${safe(x.soreness)} · Sleep: ${safe(x.sleep_hours??"—")}h</p>${x.notes?`<p>${safe(x.notes)}</p>`:""}`;$("recoveryList").append(r)}}
+$("videoForm").addEventListener("submit",async e=>{e.preventDefault();msg("videoMessage","Uploading…");const b=e.submitter;b.disabled=true;try{const file=$("videoFile").files[0];if(!file)throw Error("Choose a video.");if(file.size>100*1024*1024)throw Error("Video must be 100 MB or smaller.");if(!$("videoPublic").checked)throw Error("Confirm that the video will be public.");const ext=(file.name.split(".").pop()||"mp4").toLowerCase().replace(/[^a-z0-9]/g,"");const path=`${currentUser.id}/${Date.now()}.${ext}`;const {error:upErr}=await supabase.storage.from("match-videos").upload(path,file,{upsert:false,contentType:file.type});if(upErr)throw upErr;const url=supabase.storage.from("match-videos").getPublicUrl(path).data.publicUrl;const {error}=await supabase.from("match_videos").insert({uploader_id:currentUser.id,storage_path:path,video_url:url,caption:$("videoCaption").value.trim()||null,visibility:"public"});if(error)throw error;e.target.reset();msg("videoMessage","Video uploaded publicly.");await loadVideos()}catch(e){msg("videoMessage",e.message,true)}finally{b.disabled=false}});
+async function loadVideos(){
+const {data,error}=await supabase.from("match_videos").select("id,uploader_id,video_url,caption,created_at").eq("visibility","public").order("created_at",{ascending:false}).limit(50);
+const targets=["videoList","publicVideoList"].map(id=>$(id)).filter(Boolean);
+if(error){targets.forEach(el=>el.textContent=error.message);return}
+const rows=data||[],ids=[...new Set(rows.map(x=>x.uploader_id))];
+let profileRows=[];
+if(ids.length){const {data:pdata}=await supabase.from("profiles").select("id,display_name").in("id",ids);profileRows=pdata||[]}
+const names=Object.fromEntries(profileRows.map(a=>[a.id,a.display_name]));
+for(const target of targets){
+target.innerHTML=rows.length?"":'<p class="muted">No public videos yet.</p>';
+for(const v of rows){
+const card=document.createElement("article");card.className="video-card";
+const video=document.createElement("video");video.controls=true;video.preload="metadata";video.src=v.video_url;video.playsInline=true;
+const caption=document.createElement("b");caption.textContent=v.caption||"Match video";
+const by=document.createElement("small");by.textContent=`Uploaded by ${names[v.uploader_id]||"ARMS HUB athlete"} · ${dateLabel(v.created_at?.slice(0,10))}`;
+card.append(video,caption,by);
+if(currentUser){const report=document.createElement("button");report.className="mini-btn";report.textContent="Report video";report.addEventListener("click",()=>reportVideo(v.id));card.append(report)}
+target.append(card);
 }
-function setMode(next) {
-  mode = next;
-  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === next));
-  $("nameWrap").classList.toggle("hidden", next !== "signup");
-  $("authSubmit").textContent = next === "signup" ? "Create account" : "Log in";
-  $("password").autocomplete = next === "signup" ? "new-password" : "current-password";
-  showMessage("authMessage", "");
 }
-document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setMode(t.dataset.tab)));
-
-async function loadProfile(user) {
-  const { data, error } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
-  if (error) throw error;
-  if (!data) throw new Error("Your athlete profile is still being created. Refresh in a moment.");
-  $("profileName").value = data.display_name || "";
-  $("weight").value = data.weight_category || "";
-  $("hand").value = data.dominant_hand || "";
-  $("bio").value = data.bio || "";
-  $("athleteId").textContent = data.athlete_id || "AH-";
 }
-async function loadAthletes() {
-  $("athleteList").innerHTML = '<p class="muted">Loading athletes…</p>';
-  const { data, error } = await supabase.from("profiles").select("id,athlete_id,display_name,weight_category,dominant_hand,bio").order("created_at", { ascending: false }).limit(100);
-  if (error) { $("athleteList").textContent = error.message; return; }
-  cachedAthletes = data || [];
-  renderAthletes();
-}
-function renderAthletes() {
-  const q = $("search").value.trim().toLowerCase();
-  const list = cachedAthletes.filter(a => (a.display_name || "").toLowerCase().includes(q));
-  $("athleteList").innerHTML = "";
-  if (!list.length) { $("athleteList").innerHTML = '<p class="muted">No athletes found yet.</p>'; return; }
-  for (const a of list) {
-    const item = document.createElement("div"); item.className = "athlete";
-    const left = document.createElement("div");
-    const name = document.createElement("b"); name.textContent = a.display_name || "Athlete";
-    const meta = document.createElement("small"); meta.textContent = [a.athlete_id, a.weight_category, a.dominant_hand].filter(Boolean).join(" · ");
-    left.append(name, meta);
-    const badge = document.createElement("span"); badge.className = "id-chip"; badge.textContent = "ATHLETE";
-    item.append(left, badge); $("athleteList").append(item);
-  }
-}
-async function showApp(user) {
-  $("authView").classList.add("hidden"); $("appView").classList.remove("hidden"); $("logoutBtn").classList.remove("hidden");
-  $("connection").textContent = "Connected";
-  await loadProfile(user); await loadAthletes();
-}
-async function showAuth() {
-  $("appView").classList.add("hidden"); $("authView").classList.remove("hidden"); $("logoutBtn").classList.add("hidden");
-  $("connection").textContent = "Ready";
-}
-$("authForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const button = $("authSubmit"); button.disabled = true; showMessage("authMessage", "Please wait…");
-  try {
-    const email = $("email").value.trim();
-    const password = $("password").value;
-    if (mode === "signup") {
-      const display_name = $("name").value.trim();
-      if (!display_name) throw new Error("Enter your athlete name.");
-      const { data, error } = await supabase.auth.signUp({
-        email, password, options: {
-          data: { display_name },
-          emailRedirectTo: window.location.origin + window.location.pathname
-        }
-      });
-      if (error) throw error;
-      if (data.session) await showApp(data.user);
-      else showMessage("authMessage", "Account created. Check your email and confirm your address, then log in.");
-    } else {
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-      await showApp(data.user);
-    }
-  } catch (e) { showMessage("authMessage", e.message || "Something went wrong.", true); }
-  finally { button.disabled = false; }
-});
-$("profileForm").addEventListener("submit", async (event) => {
-  event.preventDefault(); showMessage("profileMessage", "Saving…");
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) { showMessage("profileMessage", "Please log in again.", true); return; }
-  const payload = {
-    display_name: $("profileName").value.trim(),
-    weight_category: $("weight").value.trim() || null,
-    dominant_hand: $("hand").value || null,
-    bio: $("bio").value.trim() || null
-  };
-  const { error } = await supabase.from("profiles").update(payload).eq("id", user.id);
-  if (error) showMessage("profileMessage", error.message, true);
-  else { showMessage("profileMessage", "Profile saved."); await loadAthletes(); }
-});
-$("logoutBtn").addEventListener("click", async () => { await supabase.auth.signOut(); await showAuth(); });
-$("refreshBtn").addEventListener("click", loadAthletes);
-$("search").addEventListener("input", renderAthletes);
-
-supabase.auth.onAuthStateChange(async (_event, session) => {
-  if (session?.user) {
-    try { await showApp(session.user); }
-    catch (e) { showMessage("profileMessage", e.message, true); }
-  } else await showAuth();
-});
-const { data: { session } } = await supabase.auth.getSession();
-if (session?.user) { try { await showApp(session.user); } catch (e) { await showAuth(); showMessage("authMessage", e.message, true); } }
-else await showAuth();
-
-if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+async function reportVideo(videoId){const reason=prompt("Why are you reporting this video?");if(!reason?.trim())return;const {error}=await supabase.from("content_reports").insert({reporter_id:currentUser.id,video_id:videoId,reason:reason.trim()});alert(error?error.message:"Report submitted. Thank you.");}
+$("refreshBtn").addEventListener("click",loadAthletes);
+$("search").addEventListener("input",renderAthletes);
+$("logoutBtn").addEventListener("click",async()=>{await supabase.auth.signOut();await showAuth()});
+supabase.auth.onAuthStateChange(async(_event,session)=>{if(session?.user){try{await showApp(session.user)}catch(e){msg("profileMessage",e.message,true)}}else await showAuth()});
+loadVideos();
+const {data:{session}}=await supabase.auth.getSession();if(session?.user){try{await showApp(session.user)}catch(e){await showAuth();msg("authMessage",e.message,true)}}else await showAuth();
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
