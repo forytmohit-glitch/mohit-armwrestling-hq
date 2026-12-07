@@ -92,11 +92,12 @@ const video=document.createElement("video");video.controls=true;video.preload="m
 const caption=document.createElement("b");caption.textContent=v.caption||"Match video";
 const by=document.createElement("small");by.textContent=`Uploaded by ${names[v.uploader_id]||"ARMS HUB athlete"} · ${dateLabel(v.created_at?.slice(0,10))}`;
 card.append(video,caption,by);
-if(currentUser){const action=document.createElement("button");action.className="mini-btn";if(v.uploader_id===currentUser.id){action.textContent="Delete my video";action.addEventListener("click",()=>deleteOwnVideo(v))}else{action.textContent="Report video";action.addEventListener("click",()=>reportVideo(v.id))}card.append(action)}
+if(currentUser){if(v.uploader_id===currentUser.id){const edit=document.createElement("button");edit.className="mini-btn";edit.textContent="Edit caption";edit.addEventListener("click",()=>editOwnVideoCaption(v));const action=document.createElement("button");action.className="mini-btn";action.textContent="Delete my video";action.addEventListener("click",()=>deleteOwnVideo(v));card.append(edit,action)}else{const action=document.createElement("button");action.className="mini-btn";action.textContent="Report video";action.addEventListener("click",()=>reportVideo(v.id));card.append(action)}}
 target.append(card);
 }
 }
 }
+async function editOwnVideoCaption(v){const caption=prompt("Edit video caption:",v.caption||"");if(caption===null)return;const {error}=await supabase.from("match_videos").update({caption:caption.trim()||null}).eq("id",v.id).eq("uploader_id",currentUser.id);if(error){alert(error.message);return}await loadVideos()}
 async function deleteOwnVideo(v){if(!confirm("Permanently delete your uploaded video?"))return;const {error:storageError}=await supabase.storage.from("match-videos").remove([v.storage_path]);if(storageError){alert("Storage deletion failed: "+storageError.message);return}const {error}=await supabase.from("match_videos").delete().eq("id",v.id).eq("uploader_id",currentUser.id);if(error){alert("Video file removed, but gallery record cleanup failed: "+error.message);return}await loadVideos()}
 async function reportVideo(videoId){const reason=prompt("Why are you reporting this video?");if(!reason?.trim())return;const {error}=await supabase.from("content_reports").insert({reporter_id:currentUser.id,video_id:videoId,reason:reason.trim()});alert(error?error.message:"Report submitted. Thank you.");}
 $("refreshBtn").addEventListener("click",loadAthletes);
