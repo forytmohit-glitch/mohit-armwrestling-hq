@@ -30,3 +30,10 @@ footer{color:#758195}
 button{transition:background .15s ease,border-color .15s ease,transform .15s ease}
 button:not(:disabled):active{transform:translateY(1px)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.challenge-athletes{display:flex;align-items:center;justify-content:space-around;gap:14px;padding:14px 8px;margin:8px 0;border:1px solid var(--line);border-radius:12px;background:#f8faff}
+.challenge-athletes>div{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-width:0}
+.challenge-athletes b{font-size:13px}.challenge-athletes small{font-size:11px;color:var(--muted)}
+.versus{font-size:11px;font-weight:900;color:var(--accent);letter-spacing:1px}
+.v5-record-actions{padding-top:8px;border-top:1px solid var(--line)}
+.linked-match-video{display:block;width:100%;max-height:260px;border-radius:10px;background:#101318;margin-top:8px}
