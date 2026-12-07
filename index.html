@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta name="description" content="ARMS HUB — Connect. Challenge. Compete.">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./styles.css?v=9">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./styles.css?v=10">
 <title>ARMS HUB</title>
 </head>
 <body>
@@ -24,7 +24,7 @@
 </section>
 
 <section id="appView" class="hidden">
-  <div class="welcome-row"><div><p class="eyebrow">YOUR ATHLETE DASHBOARD</p><h1>ARMS <em>HUB</em></h1><p class="muted">Your ID, profile and armwrestling activity.</p></div><div class="founder">FOUNDED BY<br><b>MOHIT CHAUHAN</b></div></div>
+  
   <nav class="main-nav insta-bottom-nav" aria-label="Main sections"><button class="nav-btn active" data-view="training">Training</button><button class="nav-btn" data-view="challenges">Challenge</button><button class="nav-btn" data-view="matches">Recording</button><button class="nav-btn" data-view="recovery">Recovery</button></nav>
 
   <section class="view active" id="view-home">
@@ -75,7 +75,7 @@
   </section>
 
   <section class="view" id="view-profile">
-    <div class="panel profile-panel"><p class="eyebrow">YOUR PROFILE</p><h2>Edit athlete profile</h2><div class="profile-preview"><img id="profileAvatar" class="avatar large" src="./icon-192.png" alt="Your athlete photo"><div><b id="profileAthleteId">AH-…</b><p class="muted">Your athlete ID is permanent.</p></div></div>
+    <div class="panel profile-panel"><p class="eyebrow" id="profileEyebrow">YOUR ATHLETE ID</p><h2 id="profileHeading">Create your athlete profile</h2><p id="profileIntro" class="muted">Set up your profile. Your unique Athlete ID will be assigned automatically.</p><div class="profile-preview"><img id="profileAvatar" class="avatar large" src="./icon-192.png" alt="Your athlete photo"><div><b id="profileAthleteId">AH-…</b><p class="muted">Your athlete ID is permanent.</p></div></div>
       <form id="profileForm" class="profile-form"><label>Profile photo<input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"></label><label>Display name<input id="profileName" maxlength="60" required placeholder="Athlete name"></label><label>Weight category<input id="weight" maxlength="30" placeholder="e.g. 70 kg"></label><label>Dominant hand<select id="hand"><option value="">Select</option><option>Right</option><option>Left</option><option>Both</option></select></label><label class="full">Short bio<textarea id="bio" maxlength="240" rows="3" placeholder="Your armwrestling style, club, achievements…"></textarea></label><button class="primary" type="submit">Save profile</button><p id="profileMessage" class="message"></p></form>
     </div>
   </section>
@@ -84,5 +84,5 @@
 </section>
 <footer><span>ARMS HUB © 2026</span><span>Founder: Mohit Chauhan</span><span>Improve. Don't Prove.</span></footer>
 </main>
-<script type="module" src="./app.js?v=9"></script>
+<script type="module" src="./app.js?v=10"></script>
 </body></html>
