@@ -37,3 +37,68 @@ button:not(:disabled):active{transform:translateY(1px)}
 .versus{font-size:11px;font-weight:900;color:var(--accent);letter-spacing:1px}
 .v5-record-actions{padding-top:8px;border-top:1px solid var(--line)}
 .linked-match-video{display:block;width:100%;max-height:260px;border-radius:10px;background:#101318;margin-top:8px}
+
+
+/* V6 mobile-first dashboard layout */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-width:320px;font-size:15px;overflow-x:hidden}
+.topbar{height:60px;padding:0 max(14px,calc((100% - 980px)/2))}
+.brand-logo{width:38px;height:38px}
+.shell{max-width:980px;padding:18px 16px 14px}
+.auth-layout{display:grid;grid-template-columns:1fr;gap:16px;max-width:440px;min-height:calc(100dvh - 100px);margin:0 auto;align-content:center}
+.auth-brand{text-align:center}
+.auth-logo{width:76px;height:76px;object-fit:contain;display:block;margin:0 auto 8px}
+.auth-brand h1{font-size:34px;line-height:1.1;margin:4px 0}
+.auth-brand .lead{font-size:14px;margin:4px 0 0}
+.auth-panel{max-width:none;width:100%;justify-self:stretch;padding:20px}
+.public-gallery{display:none!important}
+.welcome-row{align-items:center;flex-direction:row;gap:10px;margin:0 0 12px}
+.welcome-row h1{font-size:clamp(24px,5vw,34px);letter-spacing:-1px;margin:3px 0}
+.welcome-row .muted{margin:2px 0;font-size:12px}
+.founder{font-size:9px;padding:8px 10px;white-space:nowrap}
+.founder b{font-size:11px}
+.main-nav{position:sticky;top:60px;z-index:5;display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;white-space:nowrap;padding:8px 0 10px;margin:0 0 10px;background:#f4f6f9}
+.main-nav::-webkit-scrollbar{display:none}
+.nav-btn{flex:0 0 auto;padding:9px 13px;font-size:13px;border-radius:999px}
+.view{min-width:0}
+.dashboard-grid{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:12px}
+.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stat{padding:11px;min-width:0}
+.stat small{font-size:9px}
+.stat b{font-size:18px;overflow-wrap:anywhere}
+.panel{padding:15px;border-radius:14px;min-width:0}
+.panel h2,.section-head h2{font-size:18px}
+.profile-preview{gap:10px}
+.avatar{width:42px;height:42px;max-width:42px;max-height:42px;flex:0 0 42px}
+.avatar.large{width:58px;height:58px;max-width:58px;max-height:58px;flex:0 0 58px}
+.athlete{padding:9px;gap:8px}
+.athlete-info{overflow-wrap:anywhere}
+.athlete-actions{gap:5px}
+.id-chip{font-size:9px;padding:5px 7px}
+.video-grid{grid-template-columns:minmax(0,1fr);max-height:none}
+.video-card{min-width:0;padding:10px}
+.video-card video{width:100%;max-height:220px;object-fit:contain}
+input,select,textarea{font-size:16px;max-width:100%}
+label{font-size:13px}
+.primary{min-height:44px}
+footer{padding:18px 2px 10px;font-size:10px}
+@media(min-width:760px){
+ .auth-layout{grid-template-columns:1fr;max-width:420px}
+ .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .main-nav{top:60px}
+}
+@media(max-width:480px){
+ .shell{padding:12px 10px}
+ .topbar{height:56px;padding:0 10px}
+ .main-nav{top:56px}
+ .welcome-row{align-items:flex-start}
+ .founder{max-width:112px;white-space:normal;text-align:right}
+ .founder b{font-size:10px}
+ .nav-btn{padding:8px 11px;font-size:12px}
+ .stats-grid{gap:7px}
+ .stat b{font-size:16px}
+ .panel{padding:13px}
+ .profile-form{grid-template-columns:1fr}
+ .profile-form .full,.profile-form button,.profile-form .message{grid-column:auto}
+}
