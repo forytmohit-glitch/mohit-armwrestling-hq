@@ -2,20 +2,6 @@ name: Build ARMS HUB Android APK
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "package.json"
-      - "capacitor.config.json"
-      - "index.html"
-      - "app.js"
-      - "styles.css"
-      - "arms-hub-logo.png"
-      - "icon-192.png"
-      - "icon-512.png"
-      - "manifest.webmanifest"
-      - "sw.js"
-      - ".github/workflows/build-android-apk.yml"
 
 permissions:
   contents: write
@@ -51,6 +37,12 @@ jobs:
 
       - name: Generate Android project
         run: npx cap add android
+
+      - name: Add Firebase Android configuration
+        run: |
+          test -s google-services.json
+          mkdir -p android/app
+          cp google-services.json android/app/google-services.json
 
       - name: Sync Android project
         run: npx cap sync android
