@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "742095946570",
+    "project_id": "arms-hub",
+    "storage_bucket": "arms-hub.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:742095946570:android:43ba24135a51af38bd77b3",
+        "android_client_info": {
+          "package_name": "com.armshub.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwzydywBIdlJY6XZw0Gp2efCgNVCiWQYY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
