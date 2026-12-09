@@ -328,3 +328,30 @@ body.logged-in .topbar .top-actions{order:2;flex:0 0 auto}
 
 /* V23: exercise pain follow-up and warning */
 .exercise-pain-followup{margin-top:14px;border-color:#8b6b36;background:linear-gradient(145deg,#211d16,#171b20)}.exercise-pain-followup[hidden],#painDetails[hidden]{display:none!important}.pain-warning{padding:12px;border:1px solid #9b5c45;border-radius:12px;background:#321f1b;color:#ffd2c6}
+
+
+/* V24 — brighter app hierarchy, recovery refresh and tactile controls */
+:root{--accent:#caff35;--accent2:#a9e51b}
+body.logged-in{background:radial-gradient(ellipse at 8% 0%,#273b22 0,transparent 34%),radial-gradient(ellipse at 100% 18%,#172c48 0,transparent 30%),#080d12}
+body.logged-in .shell{max-width:1040px}
+body.logged-in .panel{background:linear-gradient(145deg,rgba(29,41,51,.97),rgba(15,22,30,.98));border-color:#344452;box-shadow:0 16px 42px #0007,inset 0 1px #ffffff0b}
+body.logged-in .panel h2{font-size:clamp(20px,3vw,24px);letter-spacing:-.8px}
+body.logged-in .eyebrow{color:#d0ff4c}
+body.logged-in .primary{background:linear-gradient(110deg,#d7ff54,#a9e51b)!important;box-shadow:0 8px 22px #b8ed2930}
+body.logged-in .nav-btn{transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+body.logged-in .nav-btn:active,body.logged-in button:active{transform:scale(.97)}
+body.logged-in .nav-btn.active{box-shadow:0 7px 22px #caff3533}
+body.logged-in .stat{background:linear-gradient(145deg,#202d38,#121a23);border-color:#3b4a58}
+body.logged-in .stat b{color:#d9ff62}
+body.logged-in .record,body.logged-in .athlete,body.logged-in .video-card{border-color:#354555;background:linear-gradient(140deg,#18232d,#101820)}
+body.logged-in .section-head{align-items:center;gap:12px}
+body.logged-in .ghost{transition:border-color .15s ease,background .15s ease}
+body.logged-in .ghost:hover{border-color:#caff35!important;background:#2a3826!important}
+.recovery-advisor{position:relative;overflow:hidden}
+.recovery-advisor:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#caff35,#55c9ff,#a78bfa)}
+.recovery-estimate{background:radial-gradient(circle at 90% 0%,#caff3517,transparent 42%),linear-gradient(140deg,#1b2a30,#111a22);border-color:#586b3b}
+.recovery-estimate strong{color:#d8ff5b;text-shadow:0 5px 24px #caff3525}
+.recovery-reasons li::marker{color:#caff35}
+.refresh-top{font-weight:800!important;white-space:nowrap}
+button:disabled{opacity:.65;cursor:wait}
+@media(max-width:640px){body.logged-in .topbar .refresh-top{height:32px;padding:0 8px;font-size:10px}body.logged-in .topbar .status{display:none}}
