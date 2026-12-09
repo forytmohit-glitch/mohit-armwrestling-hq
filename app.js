@@ -112,8 +112,9 @@ let trainingRows=[];
 
 function renderRecoveryAdvice(){
  const target=$("recoveryAdvice");if(!target)return;
- const now=new Date();const dayKey=d=>{const x=new Date(d+"T12:00:00");return Number.isNaN(x.getTime())?null:x};
- const recent=trainingRows.filter(x=>{const d=dayKey(x.session_date);return d&&((now-d)/86400000)<=7&&d<=now});
+ const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());const dayKey=d=>{if(!d)return null;const p=String(d).slice(0,10).split("-").map(Number);if(p.length!==3||p.some(n=>!Number.isFinite(n)))return null;const x=new Date(p[0],p[1]-1,p[2]);return Number.isNaN(x.getTime())?null:x};
+ const ageDays=d=>Math.floor((today-d)/86400000);
+ const recent=trainingRows.filter(x=>{const d=dayKey(x.session_date);return d&&ageDays(d)>=0&&ageDays(d)<=7});
  const sessions=new Map();recent.forEach(x=>{const k=x.session_date;if(!sessions.has(k))sessions.set(k,[]);sessions.get(k).push(x)});
  const allSessions=[...sessions.entries()].map(([date,rows])=>{
   let work=0,sets=0,hard=false,moderate=false;
@@ -123,13 +124,13 @@ function renderRecoveryAdvice(){
   });
   return {date,rows,work,sets,level:hard||sets>=15?"hard":moderate||sets>=8?"moderate":"easy"};
  }).sort((a,b)=>b.date.localeCompare(a.date));
- const matches=(matchRows||[]).filter(m=>{const d=(m.created_at||"").slice(0,10);const dt=dayKey(d);return dt&&((now-dt)/86400000)<=7&&dt<=now});
+ const matches=(matchRows||[]).filter(m=>{const d=(m.created_at||"").slice(0,10);const dt=dayKey(d);return dt&&ageDays(dt)>=0&&ageDays(dt)<=7});
  if(!allSessions.length&&!matches.length){target.innerHTML='<p class="muted">No recent load recorded. Add workouts or matches to get a recovery estimate.</p>';return}
   let hours=0,reasons=[];
   const latest=allSessions[0];
   if(latest){hours=latest.level==="hard"?72:latest.level==="moderate"?48:24;reasons.push("Latest workout: "+latest.level+" effort, "+latest.sets+" total sets on "+dateLabel(latest.date)+".")}
   if(matches.length){hours=Math.max(hours,48);reasons.push(matches.length+" match record(s) in the last 7 days; match intensity is not logged, so the estimate stays conservative.")}
-  if(allSessions.filter(s=>((now-dayKey(s.date))/86400000)<=3&&s.level!=="easy").length>=2||matches.length>=2)hours=Math.max(hours,72);
+  if(allSessions.filter(s=>ageDays(dayKey(s.date))<=3&&s.level!=="easy").length>=2||matches.length>=2)hours=Math.max(hours,72);
   const painRows=recent.map(x=>{const m=(x.notes||"").match(/\[\[ARMS_HUB_PAIN:(\{.*?\})\]\]/);if(!m)return null;try{return {...JSON.parse(m[1]),exercise:x.exercise,date:x.session_date}}catch{return null}}).filter(Boolean);
   const painRank={Mild:1,Moderate:2,High:3};
   const worstPain=painRows.sort((a,b)=>(painRank[b.level]||0)-(painRank[a.level]||0))[0];
