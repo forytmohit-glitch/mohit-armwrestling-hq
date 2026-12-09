@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta name="description" content="ARMS HUB — Connect. Challenge. Compete.">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./styles.css?v=23">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./styles.css?v=24">
 <title>ARMS HUB</title>
 </head>
 <body>
-<header class="topbar"><button id="profileShortcut" class="profile-shortcut" type="button" aria-label="Open Athlete Profile" title="Athlete Profile"><span aria-hidden="true">◉</span> Athlete Profile</button><a class="brand" href="./"><img class="brand-logo" src="./arms-hub-logo.png" alt="ARMS HUB logo"><span>ARMS <b>HUB</b></span></a><div class="top-actions"><span id="connection" class="status">Ready</span><button id="logoutBtn" class="ghost hidden">Log out</button></div></header>
+<header class="topbar"><button id="profileShortcut" class="profile-shortcut" type="button" aria-label="Open Athlete Profile" title="Athlete Profile"><span aria-hidden="true">◉</span> Athlete Profile</button><a class="brand" href="./"><img class="brand-logo" src="./arms-hub-logo.png" alt="ARMS HUB logo"><span>ARMS <b>HUB</b></span></a><div class="top-actions"><span id="connection" class="status">Ready</span><button id="refreshCurrentBtn" class="ghost refresh-top" type="button" aria-label="Refresh current page">↻ Refresh</button><button id="logoutBtn" class="ghost hidden">Log out</button></div></header>
 <main class="shell">
 <section id="authView" class="auth-layout">
   <div class="auth-brand">
@@ -25,7 +25,7 @@
 
 <section id="appView" class="hidden" aria-label="ARMS HUB athlete workspace">
   
-  <nav class="main-nav insta-bottom-nav" aria-label="Main sections"><button class="nav-btn active" data-view="training">Training</button><button class="nav-btn" data-view="notifications" id="notificationsNav">Notifications</button><button class="nav-btn" data-view="challenges">Challenge</button><button class="nav-btn" data-view="matches">Records</button><button class="nav-btn" data-view="recovery">Recovery</button><button class="nav-btn" data-view="videos">Videos</button></nav>
+  <nav class="main-nav insta-bottom-nav" aria-label="Main sections"><button class="nav-btn active" data-view="training">Training</button><button class="nav-btn" data-view="challenges">Challenge</button><button class="nav-btn" data-view="matches">Records</button><button class="nav-btn" data-view="recovery">Recovery</button><button class="nav-btn" data-view="videos">Videos</button></nav>
 
   <section class="view active" id="view-home">
     <div class="stats-grid"><div class="stat panel"><small>ATHLETE ID</small><b id="homeAthleteId">—</b></div><div class="stat panel"><small>MY CHALLENGES</small><b id="homeChallenges">0</b></div><div class="stat panel"><small>MY MATCHES</small><b id="homeMatches">0</b></div><div class="stat panel"><small>TRAINING LOGS</small><b id="homeTraining">0</b></div></div>
@@ -39,7 +39,7 @@
     <section class="panel"><div class="section-head"><div><p class="eyebrow">COMMUNITY</p><h2>Athlete directory</h2></div><button id="refreshBtn" class="ghost">Refresh</button></div><input id="search" class="search" placeholder="Search athletes by name…"><div id="athleteList" class="athlete-list"><p class="muted">Loading athletes…</p></div></section>
   </section>
 
-<section class="view" id="view-notifications"><section class="panel"><div class="section-head"><div><p class="eyebrow">ACTIVITY</p><h2>Notifications</h2></div><button id="refreshNotifications" class="ghost" type="button">Refresh</button></div><div id="notificationList" class="record-list"><p class="muted">Your notifications will appear here.</p></div></section></section>
+
 
   <section class="view" id="view-challenges">
     <div class="dashboard-grid">
@@ -66,7 +66,7 @@
   </section>
 
   <section class="view" id="view-recovery">
-    <section class="panel recovery-advisor"><p class="eyebrow">SMART RECOVERY</p><h2>Recovery Advisor</h2><div id="recoveryAdvice"><p class="muted">Add training and match records to calculate your recovery estimate.</p></div><p class="fine">Estimate only. Training load is calculated from your logged sets, reps/hold, weight and effort, then compared with your own recent sessions. Match intensity and individual recovery vary, so use your soreness, energy and sleep as well.</p></section>
+    <section class="panel recovery-advisor"><div class="section-head"><div><p class="eyebrow">SMART RECOVERY</p><h2>Recovery Advisor</h2></div><button id="refreshRecoveryBtn" class="ghost" type="button">↻ Refresh</button></div><div id="recoveryAdvice"><p class="muted">Add training and match records to calculate your recovery estimate.</p></div><p class="fine">Estimate only. Training load is calculated from your logged sets, reps/hold, weight and effort, then compared with your own recent sessions. Match intensity and individual recovery vary, so use your soreness, energy and sleep as well.</p></section>
     <div class="dashboard-grid">
       <section class="panel"><p class="eyebrow">PAST CHECK-IN HISTORY</p><h2>Previous recovery logs</h2><div id="recoveryList" class="record-list"></div><p class="fine">New recovery estimates use your exercise-by-exercise pain reports. Older check-in records remain here for reference.</p></section>
     </div>
@@ -89,5 +89,5 @@
 </section>
 <footer><span>ARMS HUB © 2026</span><span>Founder: Mohit Chauhan</span><span>Improve. Don't Prove.</span></footer>
 </main>
-<script type="module" src="./app.js?v=23"></script>
+<script type="module" src="./app.js?v=24"></script>
 </body></html>
